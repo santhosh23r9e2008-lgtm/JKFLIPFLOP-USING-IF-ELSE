@@ -1,16 +1,13 @@
 # JKFLIPFLOP-USING-IF-ELSE
 
-**AIM:** 
-
+## AIM:
 To implement  JK flipflop using verilog and validating their functionality using their functional tables
 
-**SOFTWARE REQUIRED:**
-
+## SOFTWARE REQUIRED:
 Quartus prime
 
-**THEORY**
-
-**JK Flip-Flop**
+## THEORY
+### JK Flip-Flop
 
 JK flip-flop is the modified version of SR flip-flop. It operates with only positive clock transitions or negative clock transitions. The circuit diagram of JK flip-flop is shown in the following figure.
 
@@ -32,17 +29,62 @@ By using three variable K-Map, we can get the simplified expression for next sta
 
 The maximum possible groupings of adjacent ones are already shown in the figure. Therefore, the simplified expression for next state Qt+1t+1 is Q(t+1)=JQ(t)′+K′Q(t)Q(t+1)=JQ(t)′+K′Q(t)
 
-**Procedure**
+## Procedure
+Open Quartus and create a new Verilog file.
 
-/* write all the steps invloved */
+Copy and paste the corrected code and save the file.
 
-**PROGRAM**
+Compile the program to check for errors.
 
-/* Program for flipflops and verify its truth table in quartus using Verilog programming. Developed by: RegisterNumber:
-*/
+Generate the RTL schematic and timing diagram.
 
-**RTL LOGIC FOR FLIPFLOPS**
+Simulate the design to verify the serial shift operation.
 
-**TIMING DIGRAMS FOR FLIP FLOPS**
+## PROGRAM
+Program for flipflops and verify its truth table in quartus using Verilog programming.
 
-**RESULTS**
+## Developed by: SANTHOSH G
+
+## RegisterNumber: 212225100044
+```
+module exp4_jk(q, qb, j, k, clock, reset);
+    input j, k, clock, reset;
+    output reg q, qb;
+
+    always @(posedge clock)
+    begin
+        if (!reset)
+        begin
+            q <= q;
+            qb <= qb;
+        end
+        else
+        begin
+            if (j == 0 && k == 0)
+            begin
+                q <= q;
+                qb <= qb;
+            end
+            else if (j != k)
+            begin
+                q <= j;
+                qb <= k;
+            end
+            else if (j == 1 && k == 1)
+            begin
+                q <= ~q;
+                qb <= ~qb;
+            end
+        end
+    end
+endmodule
+```
+
+## RTL LOGIC FOR FLIPFLOPS
+<img width="1366" height="729" alt="image" src="https://github.com/user-attachments/assets/de289578-4ed0-4c8b-bcc5-19d115ffb8b3" />
+
+## TIMING DIGRAMS FOR FLIP FLOPS
+<img width="1366" height="727" alt="image" src="https://github.com/user-attachments/assets/d9fffd57-d630-41f5-a377-b822d8760c6f" />
+
+## RESULTS
+Thus the Serial-In Serial-Out shift register is implemented and verified.
